@@ -1,6 +1,6 @@
 ---
 name: research-workspace
-description: Organize literature-based research in the agent's own folder (`Claude/`, `ChatGPT/` or `Gemini/`, as set by the project's AGENTS.md). It covers index.md as a catalogue of every paper with its read depth, notes as Markdown-cell Jupyter notebooks built from plain-text sources, sources/ for downloaded papers plus TO_DOWNLOAD.md for downloads that failed, experiments/ with numbered scripts and JSON results, and work/ for text dumps. Use it whenever the user adds papers, PDFs or slides, asks to read, summarize, compare or survey papers, wants research notes, a state of the art, research gaps or brainstorming on a research direction, asks for a small numerical experiment to check a claim, or needs a progress brief for a supervisor or lab meeting, even if they never mention folders or notebooks.
+description: Organize literature-based research in the agent's own folder (`Claude/`, `ChatGPT/` or `Gemini/`, as set by the project's AGENTS.md). It covers index.md as a catalogue of every paper with its read depth, notes as Markdown-cell Jupyter notebooks built from plain-text sources, sources/ for downloaded papers plus TO_DOWNLOAD.md for downloads that failed, experiments/ with numbered scripts and JSON results, and work/ for text dumps. Use it whenever the user adds papers, PDFs or slides, asks to read, summarize, compare or survey papers, wants research notes, a state of the art, or research gaps, asks for a small numerical experiment to check a claim, or needs a progress brief for a supervisor or lab meeting, even if they never mention folders or notebooks.
 ---
 
 # Research workspace
@@ -68,18 +68,6 @@ Write notes in the user's language. Start with a short header: the question, the
 - `<folder>/experiments/eN_<short_name>.py` writes `<folder>/experiments/eN_<short_name>_results.json`, with parameters, seeds and results, so that numbers can be quoted without rerunning.
 - Keep them small: seconds to minutes on a laptop. Number them in order, and use `eNb` for a follow-up run of the same idea.
 - Quote results in notes as **[computed, EN]** with the sizes tested.
-
-## Research flow
-
-Unless the project's rules say otherwise:
-
-1. **Read local materials first.**
-2. **Brainstorm before searching.** Derive ideas from the problem's structure, hidden assumptions, and contradictions between papers or between a paper and its code. Don't let search results shape the first ideas.
-3. **Run small checks** where a quick computation can confirm or kill a claim.
-4. **Search to position, not to judge.** Report what already exists and what is different. Overlap with existing work does not reject an idea, because a known mechanism with a new insight is still a contribution. Never present someone else's idea as new; always cite.
-5. **Conclude**, with tags and stated confidence.
-
-Avoid notes that only "propose, then reject". If an idea fails, say what still remains open. Gaps are more useful to the user than verdicts.
 
 ## Progress brief (for a supervisor or lab meeting)
 
