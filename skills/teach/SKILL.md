@@ -95,7 +95,7 @@ Lessons are rarely reopened; reference sheets are. Each is the compressed essenc
 
 ## Glossary
 
-Keep the topic's terms in the workspace `GLOSSARY.md`, in the format of `skills/terminology/GLOSSARY-FORMAT.md`, with one extra rule: add a term only once the user can use it correctly. Compressing a concept into a tight definition is itself evidence of understanding. Once a term is in the glossary, use it in every lesson.
+Keep the topic's terms in the workspace `GLOSSARY.md`, in the format of `skills/terminology/GLOSSARY-FORMAT.md`, with one extra rule: add a term only once the user can use it correctly. Compressing a concept into a tight definition is itself evidence of understanding. Once a term is in the glossary, use it in every lesson. This glossary is separate from the project glossary of the `terminology` skill: a term may be copied there but need not be, and a lesson may teach a term that the project glossary already has.
 
 ## Learning records
 

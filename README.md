@@ -22,7 +22,7 @@ agentic_workflow/
 ### Rules (`AGENTS.md`)
 
 - **Writing files:** each agent writes only inside its own folder in the project (`Claude/`, `ChatGPT/` or `Gemini/`). Everything else is read-only. Documents for me to read or review are Jupyter notebooks, not Markdown files, unless a skill sets another format.
-- **Processing requests:** solve the request directly and briefly; raise extra concerns as questions; prefer the simplest solution; keep my writing style; give closed conclusions; state the source of existing ideas; when an idea fails, say what remains open.
+- **Processing requests:** solve the request directly and briefly; raise extra concerns as questions; use local materials first; prefer the simplest solution; keep my writing style; give closed conclusions and do not agree just to please me; state the source of existing ideas; when an idea fails, say what remains open.
 - **Sessions:** start each session with `session-handoff`; before each task, use any skill in `skills/` that covers it.
 
 ### Skills
