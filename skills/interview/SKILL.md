@@ -36,6 +36,8 @@ Format a question like so:
 
 The user may skip, say "later", or end the interview; record skipped questions as open.
 
+When the user cannot answer because someone else holds the answer (a supervisor, a colleague, a data owner), record the question as open. At the end, offer to gather such questions into a questionnaire for that person, as `skills/questionnaire/SKILL.md` describes; run it only if the user agrees.
+
 ## 3. Probe the answer
 
 After each answer, before moving on:
