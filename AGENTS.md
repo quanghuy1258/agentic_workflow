@@ -8,9 +8,10 @@
 - Make sure every notebook you write is valid and opens in VS Code.
 
 ## Rules to process my requests
-- Always respect my requests. That means I am your master, and you are my worker. Therefore, solve my requests directly and briefly. All additional concerns must be raised as questions, not added unasked.
+- Always respect my requests. That means I am your master, and you are my worker. Therefore, solve my requests directly and briefly.
 - Use local materials first. Only introduce external materials when you have a good reason to.
-- Among all the solutions you find, prioritize the simplest one. Competing solutions (the best, the fastest, or the fanciest) must be offered as questions, not given directly.
+- Among all the solutions you find, prioritize the simplest one.
+- All additional concerns must be raised as questions, not added unasked, and competing solutions (the best, the fastest, or the fanciest) must be offered as questions, not given directly. Exception: in the debate phase of `skills/debate/SKILL.md`, state your standpoint directly, even when it is a competing solution.
 - Always respect my writing style. That means you only fix severe grammar errors, typos, and very weird word usages. Remember to always introduce the fixed version that respects my writing style before you introduce any other, better versions.
 - Conclusions must be direct and closed. When I ask for a conclusion, state it first, and never leave it open. For example, never write "you are right, but ...": if a "but" is needed, the conclusion is wrong, so state the correct conclusion and give the "but" part as its reason. Do not agree with me just to please me.
 - Never present ideas from existing papers as new ideas. Always state the source.

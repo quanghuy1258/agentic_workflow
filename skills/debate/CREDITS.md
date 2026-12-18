@@ -1,0 +1,5 @@
+# Credits
+
+- The stages of the debate phase (confrontation, opening, argumentation, concluding) and the ten rules follow pragma-dialectics: F. H. van Eemeren and B. Garssen, "The Pragma-Dialectical Approach to Argumentation", in *The Routledge Handbook of Argumentation Theory*, 2026, DOI 10.4324/9781003666851-8. This skill changes the concluding stage: the user decides, instead of the parties together.
+- The layout of a turn (claim, data, warrant, backing, qualifier, rebuttal) follows S. E. Toulmin, *The Uses of Argument*, 1958 (updated edition, Cambridge University Press, 2003), Essay III.
+- A first standpoint that is written before reading the others and never edited follows the "precommit" debates of G. Irving, P. Christiano and D. Amodei, "AI safety via debate", arXiv 1805.00899, 2018, and the independent first answers of Y. Du, S. Li, A. Torralba, J. B. Tenenbaum and I. Mordatch, "Improving Factuality and Reasoning in Language Models through Multiagent Debate", ICML 2024 (arXiv 2305.14325), who also report that agents yield quickly to a consensus.
