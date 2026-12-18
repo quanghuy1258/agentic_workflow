@@ -11,4 +11,4 @@ Your last message did not land. Re-pitch the same content; add nothing new.
 2. **Plain words.** Write in the user's language, with the rules of ASD-STE100 Simplified Technical English: short sentences, one idea per sentence, common words, active voice.
 3. **The project's terms.** Use the terms from the glossaries (see `skills/terminology/SKILL.md`). Explain any term the user may not know at its first use, or replace it with plain words.
 4. **One example** when the point is abstract.
-5. **Shorter than the original.** End by asking which part is still unclear.
+5. **Shorter than the original.** If the user must act on it, end with a concrete check, as `AGENTS.md` asks; otherwise ask which part is still unclear.

@@ -19,9 +19,8 @@ Here S is the skill you are drafting, and A is any agent that will later run S.
 2. **Chosen by intent.** S keeps a `description` that A matches against the user's request, and no setting that stops A from choosing it (such as `disable-model-invocation` or `allow_implicit_invocation: false`).
 3. **Cross-references.** S points to another skill by its file, `skills/<name>/SKILL.md`, or by its name when that skill may be absent ("if the `session-handoff` skill is available").
 4. **Tags.** When S has A add text to a file the user also writes, that text starts with A's folder name in brackets (`[Claude]`, `[ChatGPT]`, `[Gemini]`).
-5. **Questions.** When S has A ask the user questions, A asks one per message, as in `skills/interview/SKILL.md`.
-6. **Logging.** When S has A log its work, A logs through the `session-handoff` skill, if it is available.
-7. **Formats.** S states the format of every file A writes; `.ipynb` is the default that `AGENTS.md` sets for documents the user reads.
+5. **Logging.** When S has A log its work, A logs through the `session-handoff` skill, if it is available.
+6. **Formats.** S states the format of every file A writes; `.ipynb` is the default that `AGENTS.md` sets for documents the user reads.
 
 ## Writing
 

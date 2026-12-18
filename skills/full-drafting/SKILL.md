@@ -21,7 +21,7 @@ Done when the outline is covered and the user says the text is finished. Leftove
 
 ## Grounding
 
-A **concept** is **grounded** when the reader either brings it (a prerequisite) or met it in an earlier block. A block may only lean on grounded concepts, and grounds new ones as it lands. When a block needs an ungrounded concept, either ground it first or ask the user to make it a prerequisite. The unit is the concept, not the word: where a concept has a name, ground the idea and the name together.
+Grounding works as in `skills/writing-outline/SKILL.md`, with blocks in place of parts. The unit is the concept, not the word: where a concept has a name, ground the idea and the name together.
 
 ## Pulling from the material
 

@@ -29,8 +29,7 @@ Write it to `questionnaires/<YYYY-MM-DD>-<slug>.md` in your own folder (the one 
 
 - Write in the user's language; translation comes in step 4.
 - Order the questions most important first, since async may give only one pass, and group them under `##` headings by theme once there are more than a handful.
-- When the user words a question or any other text, keep their words: fix only severe grammar errors, typos, and very weird word usages.
-- Material from a paper or other source states that source. Never present it as a new idea.
+- When the user words a question or any other text, keep their words, as `AGENTS.md` says.
 - Start each question or block you word with your folder name in brackets (`[Claude]`, `[ChatGPT]`, `[Gemini]`), so it stays apart from the user's words. The user removes the tag before sending.
 
 Done when the file exists and every item from step 2 is covered by a question.

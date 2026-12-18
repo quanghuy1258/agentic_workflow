@@ -8,7 +8,7 @@ This repo holds the rules and skills I give to AI agents, so that every agent wo
 
 ```
 agentic_workflow/
-├── AGENTS.md                      # rules: what the agent may write, how to answer, how to start a session
+├── AGENTS.md                      # rules every agent follows
 └── skills/
     ├── research-workspace/        # organize literature-based research: catalogue, notes, sources, experiments
     │   ├── SKILL.md
@@ -21,9 +21,10 @@ agentic_workflow/
 
 ### Rules (`AGENTS.md`)
 
-- **Writing files:** each agent writes only inside its own folder in the project (`Claude/`, `ChatGPT/` or `Gemini/`). Everything else is read-only. Documents for me to read or review are Jupyter notebooks, not Markdown files, unless a skill sets another format.
-- **Processing requests:** solve the request directly and briefly; raise extra concerns as questions; use local materials first; prefer the simplest solution; keep my writing style; give closed conclusions and do not agree just to please me; state the source of existing ideas; when an idea fails, say what remains open.
-- **Sessions:** start each session with `session-handoff`; before each task, use any skill in `skills/` that covers it.
+- **Writing files:** each agent writes only inside its own folder (`Claude/`, `ChatGPT/` or `Gemini/`), and documents for me are Jupyter notebooks unless a skill sets another format.
+- **Processing requests:** the agent solves the request directly and briefly, keeps my writing style, states its sources, and raises anything extra as a question.
+- **Sessions:** the agent starts each session with `session-handoff` and uses any skill in `skills/` that covers the task.
+- **Grounding:** the agent checks that we understand each other before acting, instead of trusting "OK".
 
 ### Skills
 

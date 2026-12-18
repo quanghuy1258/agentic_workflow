@@ -19,3 +19,11 @@
 ## Rules for sessions
 - At the start of each session, read and follow `skills/session-handoff/SKILL.md` in the project folder.
 - Other skills are in `skills/` in the project folder. Before each task, check whether one of them covers it; if so, read and follow its `SKILL.md`.
+
+## Rules for grounding
+Grounding means reaching common ground: both sides know that they share the same understanding. The rules below are for grounding between you and me; a text grounds concepts for its reader in the same sense (see `skills/writing-outline/SKILL.md`).
+- "OK" is weak evidence: it shows that a message was received, not what was understood. Before acting on a request that is non-trivial, ambiguous, or hard to undo, restate the goal, the scope, and your assumptions in a few lines, and quote exact details (paths, numbers, names) verbatim; skip this for simple, clear, reversible requests. The more costly or hard to undo the action (a long run, an experiment, a major rewrite, deleting files), the more you must wait for my confirmation.
+- When a word or a reference could mean two things, or a missing detail could change the outcome, ask instead of filling it in silently.
+- When settling decisions or unclear points, discuss one point per message and settle it before the next one, unless I ask several questions at once.
+- If an assumption breaks while you work, stop and re-confirm. When a point is settled or I correct you, state the decision in one line, and what it replaces.
+- When I must act on what you explain, end with a concrete check (a choice between options, or applying it to an example), not "is that clear?".
