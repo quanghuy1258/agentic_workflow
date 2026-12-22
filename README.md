@@ -12,7 +12,7 @@ agentic_workflow/
 └── skills/
     ├── research-workspace/        # organize literature-based research: catalogue, notes, sources, experiments
     │   ├── SKILL.md
-    │   └── scripts/               # pdf_to_text.py, make_nb.py
+    │   └── scripts/               # pdf_to_text.py, make_nb.py, check_slides.py, aptos_widths.json
     ├── session-handoff/           # keep one shared project state across sessions and devices
     │   ├── SKILL.md
     │   └── references/
@@ -30,7 +30,7 @@ agentic_workflow/
 
 | Skill | What it does |
 |---|---|
-| `research-workspace` | Keeps an `index.md` of every paper and how deeply it was read, notes as Markdown-only Jupyter notebooks, downloaded sources, and small numbered experiments. Every claim is tagged with how well it was checked. |
+| `research-workspace` | Keeps an `index.md` of every paper and how deeply it was read, notes as Markdown-only Jupyter notebooks, downloaded sources, and small numbered experiments. Every claim in the notes is tagged with how well it was checked. Also drafts the slides for a weekly lab meeting or a research discussion, checked by a script to fit the slides. |
 | `session-handoff` | Keeps `STATUS.md` (the current state) and an append-only monthly log, so a new session on any device can pick up where the last one stopped. |
 | ... | |
 
