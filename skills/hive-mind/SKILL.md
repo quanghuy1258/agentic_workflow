@@ -36,7 +36,7 @@ Worker roles:
 | Worker | single task | does the task alone |
 | Lead | group task | works, manages the members, hides posts, and decides when the task is done |
 | Member | group task | works and posts on the board |
-| Reviewer | any task | checks one result; from a provider other than the worker's or the lead's, and never a member of the group it checks |
+| Reviewer | any task | checks one result; from a provider other than that of the worker or the lead who submitted it, and never a member of the group it checks |
 
 ## Server
 
@@ -58,17 +58,17 @@ Every task has an id that the server gives it, and every post names the task's i
 
 Status of a task is one of: `open`, `assigned`, `submitted`, `in review`, `accepted`, `fix` (sent back), `parked` (waits for the user), `closed` (no result; the reason in a few words).
 
-Every post a worker makes counts as a check-in. A task whose worker has posted nothing for 20 minutes is `closed`, with the reason that its worker went silent, so a session that dies does not hold it; the first mate may open a new task with the same contract and a link to the old one. Any post on an `accepted` or `closed` task gets `stop`. The task's budget still caps the whole task.
+Every post a worker makes counts as a check-in. A task whose worker has posted nothing for 20 minutes goes back to `open`; the first mate assigns another worker, who goes on from what is already there. Any post from the old worker gets `stop`. Any post on an `accepted` or `closed` task gets `stop`. The task's budget still caps the whole task.
 
 A review is handled like a task: `submitted` means it waits for a reviewer, and `in review` means a reviewer is on it. Each time a reviewer is given a submitted task, a new review id opens, and the reviewer names it in every post. A review whose reviewer has posted nothing for 20 minutes is dropped: the task goes back to `submitted` and waits for a new reviewer. Any post on a finished or dropped review gets `stop`.
 
-When the server restarts, every key is gone and every agent joins again. Work in progress does not survive: tasks `assigned` or `fix` are `closed`, open reviews are dropped, and every other status stays.
+When the server restarts, every key is gone and every agent joins again. Tasks `assigned` or `fix` go back to `open`, open reviews are dropped, and every other status stays.
 
 ## Stop
 
 The server has a stop switch. The first mate turns it on when the captain says so or when an agent does something dangerous; killing the server has the same effect.
 
-Every worker posts each step to the server before taking it: what it is about to do, then the outcome. If a post fails or the server answers `stop`, the worker stops at once and does nothing more. This rule is the stop: there is no hook that enforces it, so it relies on the workers following this skill.
+Every worker posts each step to the server before taking it: what it is about to do, then the outcome. If a post fails or the server answers `stop`, the worker stops at once and does nothing more on that task. This rule is the stop: there is no hook that enforces it, so it relies on the workers following this skill.
 
 ## Steps
 
@@ -92,10 +92,11 @@ Every worker posts each step to the server before taking it: what it is about to
    A worker may run the checks itself to see where it stands; that run is only for the worker, and only the reviewer's run counts.
 
    If the task cannot be done, stop and post a release with a reason: `missing input`, `task seems wrong`, `out of budget` or `other`, and what would unblock it. Never change the contract, and never decide for another task: a question that touches another task goes to the first mate as a release.
+   While its task is `submitted`, `in review` or `parked`, the worker checks `my_tasks` every 5 minutes and goes on when the task comes back.
    Done when the result or the release is posted.
 4. **Review** (reviewer, fresh session): read `rules.md`, run the checks, if any, from the first mate's `hive/checks/` on the worker's outputs (if a check cannot run, say why: if the cause is the worker's outputs, the verdict is `fix`; otherwise it is `ask the user`; never skip a check), then read the result cold against the contract. Judge the outputs themselves: the worker's summary only says where they are, and what the worker claims about its own work ("checked", "ran", "correct") is not evidence until the reviewer checks it. The server shows a reviewer the contract, the result and earlier reviews, not the board, so the result must say what was done and where every output is. Never fix anything. Sort every finding: it is **fixable** only if the worker can surely fix it without a decision; every other finding is **the user's call**. Post the verdict with every finding and the output of every check run. A review after a fix covers the whole result again, in a fresh session, and does not read the worker's account of the fix.
    Done when the review has a verdict: `accept`, `fix` or `ask the user`.
-5. **Route.** The server routes each verdict, because this is mechanics, not judgment: `accept` → `accepted`; `fix` → back to the worker or the lead while fix rounds remain, else `parked`; `ask the user` or a release → `parked`; a task out of time → `parked`. The first mate judges only time raises, resumes and closes. When a task runs out of time, the first mate judges whether it is worth more: if not, leave it `parked`; if it is, the first mate may raise its time once, to 12 hours at most, send it back to the worker or the lead, and say so in the next report. A second raise of time, and any fix round beyond the budget, is a decision for the user. Only the user closes a `parked` task. A decision the user makes is written into the contract, and every later run must respect it.
+5. **Route.** The server routes each verdict, because this is mechanics, not judgment: `accept` → `accepted`; `fix` → back to the worker or the lead while fix rounds remain, else `parked`; `ask the user` → `parked`; a release → `closed`; a task out of time → `parked`. If the first mate can fix the cause of a release without the user, it opens a new task linked to the old one; if not, it asks the user, one question per cause. When a task runs out of time, the first mate judges whether it is worth more: if not, leave it `parked`; if it is, the first mate may raise its time once, to 12 hours at most, send it back to the worker or the lead, and say so in the next report. A second raise of time, and any fix round beyond the budget, is a decision for the user. Apart from the first raise above, only the user resumes or closes a `parked` task. A decision the user makes is written into the contract, and every later run must respect it.
    Done when every reviewed task has its new status.
 6. **Report** (first mate) to the user, in two layers: one line per item, each linking to the task's detail page on the server. Report outcomes, consequences and decisions; leave out progress, retries and the machinery, but never leave out a failure, a pending decision or a risk. In this order:
    - decisions needed: the question, the options, and where each option leads;
@@ -110,8 +111,8 @@ A result is used as an input to another task only once it is `accepted`. Inside 
 
 ## Start slow
 
-Every new kind of task starts with the user reading every accepted result. Shrink the sample only as the reviews earn trust, and grow it again when the user finds a mistake that the review missed. Turn each such mistake into a check in the contracts or a line in `rules.md`, and update `crew.md` if one agent keeps making it. Add one new kind of task at a time.
+Every new kind of task starts with the user reading every accepted result. Shrink the sample only as the reviews earn trust, and grow it again when the user finds a mistake that the review missed. Turn each such mistake into a check in the contracts or a line in `rules.md`, and propose a change to `crew.md` to the user if one agent keeps making it. Add one new kind of task at a time.
 
 ## Logging
 
-Log the hive's work through the `session-handoff` skill, if it is available.
+Only the first mate logs the hive's work, through the `session-handoff` skill, if it is available. Workers never read or write `STATUS.md` or the log: the server keeps their state.

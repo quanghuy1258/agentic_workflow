@@ -18,7 +18,7 @@
 - When an idea fails, never stop at rejecting it: say what still remains open, because gaps are more useful to me than verdicts.
 
 ## Rules for sessions
-- At the start of each session, read and follow `skills/session-handoff/SKILL.md` in the project folder.
+- At the start of each session, read and follow `skills/session-handoff/SKILL.md` in the project folder. Exception: a worker in `skills/hive-mind/SKILL.md`, reviewers included, skips it.
 - Other skills are in `skills/` in the project folder. Before each task, check whether one of them covers it; if so, read and follow its `SKILL.md`.
 
 ## Rules for grounding

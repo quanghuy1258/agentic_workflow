@@ -27,7 +27,7 @@ If `<folder>/STATUS.md` does not exist and the user wants continuity, create it 
    ```bash
    find . -path ./<folder> -prune -o -path ./.git -prune -o -type f -newer <folder>/STATUS.md -print
    ```
-   Use an equivalent command if your shell is not Bash. Mention anything new, and read it if it is relevant.
+   Use an equivalent command if your shell is not Bash. Mention anything new, and read it if it is relevant. Do not open debate files in this step, the user's or another agent's: `skills/debate/SKILL.md` says when to read them.
 3. If `STATUS.md` has **reminders** (things only the user can do, such as re-login or fixing a setting outside your folder), tell the user at the start of the session in one or two lines.
 4. Append a short "session start" entry to the log.
 5. If the user asked "where are we", answer from STATUS: current state, the latest conclusions, open questions and the next step. Keep it short.

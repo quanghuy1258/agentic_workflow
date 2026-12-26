@@ -41,7 +41,7 @@ python skills/debate/scripts/debate_state.py append <folder>/debates/<name>.ipyn
 ## Each time you are called
 
 1. Run `state`.
-2. **No standpoint of yours yet**: read only the topic that `state` printed. Do not open the user's file or the other agents' files: what you have seen cannot be unseen. Write your standpoint in one line. It is never edited later.
+2. **No standpoint of yours yet**: read only the topic that `state` printed. Do not open the user's file or the other agents' files: what you have seen cannot be unseen. Write your standpoint in one line: `Turn <n> · <your folder name>: <standpoint>`. It is never edited later.
 3. **Standpoint written**: read every debate file in full, then write one turn on one point.
 4. Run `append`.
 

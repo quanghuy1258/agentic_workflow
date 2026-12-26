@@ -56,6 +56,10 @@ class Stop(Exception):
     """The caller must stop at once."""
 
 
+class Paused(Exception):
+    """The task is parked: the worker waits, it does not stop."""
+
+
 class Refused(Exception):
     """The call is not allowed or not valid."""
 
@@ -89,14 +93,12 @@ class Hive:
             self.recover()
 
     def recover(self):
-        """Work in progress does not survive a restart, as no-mistakes fails
-        runs that were mid-step: tasks being worked on are closed, open
-        reviews are dropped, every other status stays."""
+        """After a restart every key is gone: tasks being worked on wait for
+        another worker, open reviews are dropped, every other status stays."""
         for t in self.s["tasks"].values():
             if t["status"] in WORKING:
                 t["since"] = None          # downtime is not work time
-                t["status"] = "closed"
-                t["note"] = "the server restarted during work"
+                self.drop_work(t, "the server restarted during work")
             elif t["status"] == "in review":
                 self.drop_review(t, "the server restarted")
         self.save()
@@ -142,13 +144,13 @@ class Hive:
 
     @staticmethod
     def holders(t):
-        if t["kind"] == "single":
+        if not t["group"]:
             return [t["worker"]] if t.get("worker") else []
         return ([t["lead"]] if t.get("lead") else []) + list(t.get("members", []))
 
     @staticmethod
     def main(t):
-        return t.get("worker") if t["kind"] == "single" else t.get("lead")
+        return t.get("lead") if t["group"] else t.get("worker")
 
     def agent(self, aid):
         a = self.s["agents"].get(aid)
@@ -165,6 +167,8 @@ class Hive:
         if who == "admin":
             return {"admin"}
         r = self.roles(t, who)
+        if not r and who in t.get("dropped_workers", []):
+            raise Stop("task %s is no longer yours" % t["id"])
         if not r:
             raise Refused("this task is not yours")
         return r
@@ -186,11 +190,26 @@ class Hive:
         t["since"] = now()
         t["last_seen"] = now()
 
+    def start_fix(self, t):
+        """One fix round: counted when the worker starts to fix, not when a
+        reviewer asks for a fix. Every use of the count reads this one."""
+        t["rounds_used"] += 1
+        t.setdefault("fixes", []).append({"at": now(), "agent": self.main(t)})
+        self.start_work(t, "fix")
+
     @staticmethod
     def stop_work(t):
         if t.get("since"):
             t["used"] = t.get("used", 0.0) + now() - t["since"]
         t["since"] = None
+
+    def drop_work(self, t, why):
+        """The task keeps everything but its workers, and waits for others."""
+        self.stop_work(t)
+        t.setdefault("dropped_workers", []).extend(self.holders(t))
+        t["worker"], t["lead"], t["members"] = None, None, []
+        t["status"] = "open"
+        t["note"] = why
 
     # ---- reviews ------------------------------------------------------------
 
@@ -231,7 +250,8 @@ class Hive:
         if t["status"] in FINISHED:
             raise Stop("task %s is %s" % (t["id"], t["status"]))
         if r & {"worker", "lead", "member"} and t["status"] == "parked":
-            raise Stop("task %s is parked, waiting for the user" % t["id"])
+            raise Paused("task %s is parked: check my_tasks every 5 minutes and "
+                         "go on when it comes back" % t["id"])
 
     def add_post(self, t, who, role, text, kind="post"):
         text = str(text or "").strip()
@@ -249,7 +269,7 @@ class Hive:
         return p
 
     def brief(self, t, who=None):
-        b = {"task": t["id"], "title": t["title"], "kind": t["kind"],
+        b = {"task": t["id"], "title": t["title"], "group": t["group"],
              "status": t["status"]}
         if who and who != "admin":
             b["role"] = sorted(self.roles(t, who))
@@ -279,7 +299,9 @@ class Hive:
                 "rules": "Send this key with every call and keep it only in "
                          "this session. Post before each step: what you are "
                          "about to do, then the outcome. If a reply says STOP, "
-                         "stop at once and do nothing more."}
+                         "stop at once and do nothing more on that task. While "
+                         "your task is submitted, in review or parked, check "
+                         "my_tasks every 5 minutes and go on when it comes back."}
 
     def t_my_tasks(self, a):
         who = self.caller(a)
@@ -382,6 +404,8 @@ class Hive:
         self.write_check(t, r)
         if not r & {"worker", "lead"}:
             raise Refused("only the worker, or the lead of a group task, releases")
+        if t["status"] not in WORKING:
+            raise Refused("task %s is %s" % (t["id"], t["status"]))
         reason = str(a.get("reason") or "").strip()
         unblock = str(a.get("unblock") or "").strip()
         if not reason:
@@ -390,7 +414,7 @@ class Hive:
                       "Release: %s. Would unblock it: %s" % (reason, unblock or "-"),
                       "release")
         self.stop_work(t)
-        t["status"] = "parked"
+        t["status"] = "closed"
         t["note"] = "released: " + reason
         return {"status": t["status"]}
 
@@ -408,7 +432,7 @@ class Hive:
         rv = {"id": open_rv["id"], "round": t["rounds_used"], "verdict": verdict,
               "findings": findings,
               "checks": str(a.get("checks") or "").strip(), "at": now()}
-        rv.update(self.person(who))
+        rv.update(self.person(who), of=self.main(t))
         t["reviews"].append(rv)
         t["review"] = None
         t["reviewer"] = None       # the next review is a fresh session
@@ -418,9 +442,7 @@ class Hive:
             t["accepted"] = now()
             t["note"] = ""
         elif verdict == "fix" and t["rounds_used"] < t["budget"]["rounds"]:
-            t["rounds_used"] += 1
-            self.start_work(t, "fix")
-            t["note"] = "fix round %d of %d" % (t["rounds_used"], t["budget"]["rounds"])
+            self.back_to_work(t)
         elif verdict == "fix":
             t["status"] = "parked"
             t["note"] = "fix rounds used up"
@@ -469,9 +491,7 @@ class Hive:
 
     def t_create_task(self, a):
         self.admin(a)
-        kind = str(a.get("kind") or "single")
-        if kind not in ("single", "group"):
-            raise Refused("kind is single or group")
+        group = str(a.get("group") or "").lower() in ("true", "1", "yes")
         prev = str(a.get("previous") or "")
         contract = str(a.get("contract") or "").strip()
         title = str(a.get("title") or "").strip()
@@ -486,7 +506,7 @@ class Hive:
         tid = "T%d" % self.s["next_task"]
         self.s["next_task"] += 1
         self.s["tasks"][tid] = {
-            "id": tid, "title": title, "kind": kind, "contract": contract,
+            "id": tid, "title": title, "group": group, "contract": contract,
             "status": "open", "note": "", "previous": prev,
             "worker": None, "lead": None, "members": [], "reviewer": None,
             "people": [], "budget": {"hours": self.default_hours,
@@ -510,11 +530,19 @@ class Hive:
                 new[k] = a[k]
         if a.get("members") is not None:
             new["members"] = [self.agent(m)["id"] for m in a["members"]]
-        if t["kind"] == "single" and (new["lead"] or new["members"]):
+        named = [a[k] for k in ("worker", "lead", "reviewer") if a.get(k)]
+        named += a.get("members") or []
+        for aid in named:
+            if not self.joined(aid):
+                raise Refused("%s has not joined since the server started" % aid)
+            if aid in t.get("dropped_workers", []):
+                raise Refused("%s already left task %s: name another agent, or let "
+                              "its session join again" % (aid, t["id"]))
+        if not t["group"] and (new["lead"] or new["members"]):
             raise Refused("a single task has a worker, not a lead or members")
-        if t["kind"] == "group" and new["worker"]:
+        if t["group"] and new["worker"]:
             raise Refused("a group task has a lead and members, not a worker")
-        main = new["worker"] if t["kind"] == "single" else new["lead"]
+        main = new["lead"] if t["group"] else new["worker"]
         if main and main in new["members"]:
             new["members"].remove(main)
         if new["reviewer"]:
@@ -541,7 +569,7 @@ class Hive:
                 t["people"].append(dict(self.person(aid), role=role))
         if t["status"] == "open" and main:
             t["started"] = t["started"] or now()
-            self.start_work(t, "assigned")
+            self.back_to_work(t)
         return self.brief(t)
 
     def t_raise_time(self, a):
@@ -558,12 +586,28 @@ class Hive:
         t["budget"]["hours"] = hours
         t["budget"]["raised"] = True
         self.back_to_work(t)
-        t["note"] = "time raised to %g hours" % hours
         return self.brief(t)
 
+    def joined(self, aid):
+        return aid in self.keys.values()
+
     def back_to_work(self, t):
+        """To the worker or the lead, or to `open` if it has not joined again
+        since a restart."""
+        if not self.joined(self.main(t)):
+            self.drop_work(t, "its worker is gone")
+            return
         last = t["reviews"][-1]["verdict"] if t["reviews"] else ""
-        self.start_work(t, "fix" if last == "fix" else "assigned")
+        asked = sum(rv["verdict"] == "fix" for rv in t["reviews"])
+        if last != "fix":
+            self.start_work(t, "assigned")
+        elif t["rounds_used"] < asked:     # this fix has not started yet
+            self.start_fix(t)
+            t["budget"]["rounds"] = max(t["budget"]["rounds"], t["rounds_used"])
+        else:                              # the same fix goes on
+            self.start_work(t, "fix")
+        t["note"] = ("fix round %d of %d" % (t["rounds_used"], t["budget"]["rounds"])
+                     if t["status"] == "fix" else "")
 
     def t_resume(self, a):
         self.admin(a)
@@ -577,7 +621,6 @@ class Hive:
         t["budget"]["rounds"] += int(a.get("extra_fix_rounds") or 0)
         t["budget"]["hours"] += float(a.get("extra_hours") or 0)
         self.back_to_work(t)
-        t["note"] = "resumed by the user's decision"
         return self.brief(t)
 
     def t_close(self, a):
@@ -630,12 +673,12 @@ class Hive:
             m = self.main(t)
             revs = t["reviews"]
             if revs and revs[0]["at"] >= since:
-                row(m)["first_reviews"] += 1
+                row(revs[0]["of"])["first_reviews"] += 1
                 if revs[0]["verdict"] == "accept":
-                    row(m)["accepted_first"] += 1
-            for rv in revs:
-                if rv["verdict"] == "fix" and rv["at"] >= since:
-                    row(m)["fix_rounds"] += 1
+                    row(revs[0]["of"])["accepted_first"] += 1
+            for fx in t.get("fixes", []):
+                if fx["at"] >= since:
+                    row(fx["agent"])["fix_rounds"] += 1
             acc = next((rv["agent"] for rv in reversed(revs)
                         if rv["verdict"] == "accept"), None)
             for rd in t["reads"]:
@@ -658,7 +701,7 @@ class Hive:
     # ---- clock ----------------------------------------------------------------
 
     def tick(self):
-        """Close silent tasks and park tasks out of time."""
+        """Reopen silent tasks and park tasks out of time."""
         with self.lock:
             changed = False
             for t in self.s["tasks"].values():
@@ -676,10 +719,8 @@ class Hive:
                     t["note"] = "out of time"
                     changed = True
                 elif t["last_seen"] and now() > t["last_seen"] + self.silence:
-                    self.stop_work(t)
-                    t["status"] = "closed"
-                    t["note"] = ("its worker went silent (no post for %d minutes)"
-                                 % (self.silence // 60))
+                    self.drop_work(t, "its worker went silent (no post for %d minutes)"
+                                   % (self.silence // 60))
                     changed = True
             if changed:
                 self.save()
@@ -719,7 +760,8 @@ TOOLS = {
                   ["key", "task"]),
     "post": ("Post on a task: before each step, what you are about to do, then "
              "the outcome. A lead also posts requests here. A reviewer gives "
-             "review=<its review id> instead of task. A STOP reply means stop.",
+             "review=<its review id> instead of task. A STOP reply means stop; "
+             "a pause reply means wait: check my_tasks every 5 minutes.",
              dict(KEY, **TASK, review=_p("review id, for a reviewer"),
                   text=_p("the post")), ["key", "text"]),
     "submit": ("Post the result of a task (worker, or the lead of a group task): "
@@ -751,7 +793,7 @@ TOOLS = {
     "create_task": ("First mate: create a task from a contract (status open). "
                     "previous=<old task id> copies the contract of a closed task.",
                     dict(KEY, title=_p("short title"), contract=_p("the contract"),
-                         kind=_p("single or group"),
+                         group=_p("true for a group task; default false", "boolean"),
                          previous=_p("id of the task this one replaces")),
                     ["key"]),
     "assign": ("First mate: name the worker (single), or the lead and members "
@@ -831,7 +873,7 @@ def index_page(hv):
         rows.append("<tr><td><a href='/task/%s'>%s</a></td><td>%s</td><td>%s</td>"
                     "<td>%s<div class='muted'>%s</div></td><td>%s</td><td>%.1f/%gh, %d/%d</td>"
                     "<td>%s</td></tr>" % (
-                        esc(t["id"]), esc(t["id"]), esc(t["title"]), esc(t["kind"]),
+                        esc(t["id"]), esc(t["id"]), esc(t["title"]), "group" if t["group"] else "single",
                         esc(t["status"]), esc(t.get("note")), esc(who),
                         hv.hours_used(t), t["budget"]["hours"], t["rounds_used"],
                         t["budget"]["rounds"],
@@ -840,7 +882,7 @@ def index_page(hv):
         esc(a["id"]), esc(a["provider"]), esc(a["model"]), esc(stamp(a["joined"])))
         for a in s["agents"].values())
     body = ("%s<h1>Hive</h1><p><b>Goal:</b> %s</p><p><b>Priorities:</b> %s</p>"
-            "<h2>Tasks</h2><table><tr><th>Id</th><th>Title</th><th>Kind</th>"
+            "<h2>Tasks</h2><table><tr><th>Id</th><th>Title</th><th>Single or group</th>"
             "<th>Status</th><th>Who</th><th>Hours used, fix rounds</th><th>Last post</th>"
             "</tr>%s</table><h2>Agents</h2><table><tr><th>Id</th><th>Provider</th>"
             "<th>Model</th><th>Joined</th></tr>%s</table>") % (
@@ -881,7 +923,7 @@ def task_page(hv, tid):
             "<h2>Reviews</h2><ul>%s</ul><h2>Read by the user</h2><ul>%s</ul>"
             "<h2>Posts</h2><table>%s</table>") % (
         esc(t["id"]), esc(t["title"]), prev, esc(t["status"]), esc(t.get("note")),
-        esc(t["kind"]), hv.hours_used(t), t["budget"]["hours"],
+        "group" if t["group"] else "single", hv.hours_used(t), t["budget"]["hours"],
         t["rounds_used"], t["budget"]["rounds"], people, esc(t["contract"]),
         esc(t.get("result")), reviews or "<li>none</li>", reads or "<li>none</li>",
         posts)
@@ -982,6 +1024,8 @@ def make_handler(hv):
                 return self.send_json(200, hv.call(name, args or {}))
             except Stop as e:
                 return self.send_json(200, {"stop": True, "why": str(e)})
+            except Paused as e:
+                return self.send_json(200, {"pause": True, "why": str(e)})
             except Refused as e:
                 return self.send_json(400, {"error": str(e)})
             except (ValueError, TypeError, KeyError) as e:
@@ -1030,6 +1074,8 @@ def make_handler(hv):
                     text = json.dumps(res, ensure_ascii=False)
                 except Stop as e:
                     text, err = "STOP: " + str(e), True
+                except Paused as e:
+                    text, err = "PAUSE: " + str(e), False
                 except Refused as e:
                     text, err = "Refused: " + str(e), True
                 except (ValueError, TypeError, KeyError) as e:
