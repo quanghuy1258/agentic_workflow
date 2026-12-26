@@ -18,7 +18,7 @@ Done when you have a frontier to ask from.
 
 ## 2. Ask one question at a time
 
-Each message carries exactly one question; then wait for the answer. Ask through your tool's interactive question tool when it has one; otherwise ask in plain text.
+Each message carries exactly one question; then wait for the answer. Ask open questions in plain text. Ask closed questions through your tool's interactive question tool when it has one.
 
 - Pick the frontier question that unblocks the most other decisions.
 - **Open before closed.** Open a theme with a descriptive question that lets the user say it in their own words ("Walk me through how you would ..."). Offer choices only once you know their view.
@@ -50,7 +50,7 @@ After each answer, before moving on:
 
 ## Facts
 
-When a question needs a fact from the environment (files, code, papers, tools), find it yourself instead of asking. If your tool can dispatch a read-only sub-agent, let it look while you ask about other branches; only the questions downstream of that fact wait. Look in local materials first; for new ideas, follow the search rules in `skills/brainstorm/SKILL.md`.
+When a question needs a fact from the environment (files, code, papers, tools), find it yourself instead of asking. For a long lookup (a whole paper, many files), let a read-only sub-agent look, if your tool has one, while you ask about other branches; only the questions downstream of that fact wait. Look in local materials first; for new ideas, follow the search rules in `skills/brainstorm/SKILL.md`.
 
 ## Records
 

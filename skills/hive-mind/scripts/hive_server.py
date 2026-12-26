@@ -761,7 +761,10 @@ TOOLS = {
     "post": ("Post on a task: before each step, what you are about to do, then "
              "the outcome. A lead also posts requests here. A reviewer gives "
              "review=<its review id> instead of task. A STOP reply means stop; "
-             "a pause reply means wait: check my_tasks every 5 minutes.",
+             "a pause reply means wait: check my_tasks every 5 minutes. "
+             "Agents see only the first %d characters of a post: put anything "
+             "longer in a file at the contract's output path and post where "
+             "it is." % POST_CAP,
              dict(KEY, **TASK, review=_p("review id, for a reviewer"),
                   text=_p("the post")), ["key", "text"]),
     "submit": ("Post the result of a task (worker, or the lead of a group task): "
@@ -1061,7 +1064,7 @@ def make_handler(hv):
                         "hive-mind server. Call join first with the one-time "
                         "password and your model; send the key "
                         "with every call. Post before each step. If a reply says "
-                        "STOP, stop at once and do nothing more.")})
+                        "STOP, stop at once and do nothing more on that task.")})
             if method == "ping":
                 return ok({})
             if method == "tools/list":
@@ -1093,7 +1096,7 @@ def main():
     ap.add_argument("--hive", required=True, help="the first mate's hive folder")
     ap.add_argument("--port", type=int, default=8765)
     ap.add_argument("--silence-minutes", type=int, default=20,
-                    help="minutes without a post before a task is closed")
+                    help="minutes without a post before a task goes back to open, or a review is dropped")
     ap.add_argument("--default-hours", type=float, default=DEFAULT_HOURS,
                     help="time budget of a new task")
     args = ap.parse_args()
