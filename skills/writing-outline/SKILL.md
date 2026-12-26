@@ -31,8 +31,15 @@ For every part, write:
 4. **Build top-down.** For each part, ask what question the reader asks next; the answers become its children. Repeat until every leaf points to material or a named gap. When a choice is the user's, ask it one question at a time, as in `skills/interview/SKILL.md`.
 5. **Write as you go** to the outline file. Re-read it from disk before every write, and keep the user's edits.
 6. **Check the pyramid**: every child supports its parent; every group is of one kind and ordered; every part's needs are grounded earlier or are prerequisites; every leaf has material or a named gap. Leftover ideas are fine.
+7. **Check the chain**, only for a paper that proposes a method. Follow the outline from the limitations of prior work to the key idea, the challenges, the method and the contributions. Check that:
+   - the key idea answers every limitation;
+   - every challenge comes from carrying out the key idea;
+   - every challenge is solved by a part of the method, and every part of the method solves a challenge;
+   - every contribution is backed by a part of the method, an experiment or a proof.
 
-Done when the check passes and the user approves the outline.
+   Show the user each broken link with a proposed fix.
+
+Done when the checks pass and the user approves the outline.
 
 ## Grounding
 

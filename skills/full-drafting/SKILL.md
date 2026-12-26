@@ -15,9 +15,14 @@ The text lives in your own folder. If the user did not say where, ask once and r
 2. **Opening.** Draft 2–3 candidate openings that carry the governing message from different angles, the simplest first. The user picks one or combines them.
 3. **Next block.** Follow the outline. Where it leaves more than one next move, offer 2–3 candidate blocks, each reachable from the grounded set, and say what each one grounds. A block is one move (it sets a scene, lands a point, asks a question, gives an example), sized by what it needs: one sentence up to a few paragraphs. A block that needs subheadings is two blocks.
 4. **Write only the agreed block** to the text file. Re-read the file from disk before every write and keep the user's edits. When the user asks to rewrite a block, edit it in place and leave the rest alone.
-5. **Update the grounded set**, then go back to step 3.
+5. **Update the grounded set**, then go back to step 3 until the outline is covered.
+6. **Check the citations.** Look up each cited source, in the local files first, then online. Check that:
+   - it exists, and its authors, title, year and venue are right;
+   - it says what the sentence says. If you have only the abstract, the sentence may say only what the abstract says.
 
-Done when the outline is covered and the user says the text is finished. Leftover material is fine.
+   Show the user each problem with a proposed fix. If the search itself failed, report the source as "not checked", not as "not found".
+
+Done when the outline is covered, every citation is checked or reported as not checked, and the user says the text is finished. Leftover material is fine.
 
 ## Grounding
 
