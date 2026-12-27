@@ -1,11 +1,11 @@
 ---
 name: brainstorm
-description: Generate and collect ideas without judging them, for research or for writing. Use when the user wants new ideas or directions, wants to explore a problem or topic, or wants to gather raw material before structuring it.
+description: Generate and collect ideas without judging them, for research or for writing. Use when the user wants new ideas or directions, wants to explore a problem or topic, wants to gather raw material before structuring it, or wants to read the collected ideas back.
 ---
 
 # Brainstorm
 
-Pure **explore**: widen the space of ideas. Accept every idea, however odd; judging comes later, in a separate analysis. Structure comes later too (see `skills/writing-outline/SKILL.md`).
+Pure **explore**: widen the space of ideas. Accept every idea, however odd, and do not judge any while the brainstorm runs. Structure comes later too (see `skills/writing-outline/SKILL.md`).
 
 ## Where ideas come from
 
@@ -54,3 +54,13 @@ An idea that needs a figure. See brainstorm/<topic>-<name>.ipynb
 - Re-read the file from disk before every write, because the user may have edited it. Only append, or edit a specific idea in place when the user asks.
 
 The user decides when the brainstorm ends.
+
+## Reading the ideas back
+
+When the brainstorm has ended and the user wants to read the ideas, show them in a random order that favours the promising ones:
+
+1. Give each idea a weight: 3 if it looks promising, 1 if it looks weak, 2 otherwise.
+2. Draw the order with a short script, not by hand: the higher the weight, the earlier the idea is likely to come.
+3. Show every idea in that order, without the weights. Leave the idea file as it is.
+
+Never drop an idea that has not been tried.
