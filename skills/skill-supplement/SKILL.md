@@ -11,6 +11,14 @@ Your tool has its own guide for creating skills (if it has one), covering format
 
 Since the project's `AGENTS.md` keeps `skills/` read-only, draft a new or changed skill in `<folder>/skill_drafts/<name>/`, where `<folder>` is your own folder, and tell the user which files to copy into `skills/`.
 
+## Changing an existing skill
+
+Propose each edit to the user in this frame, and write it into the draft only after the user approves it:
+
+1. **Original**: quote the current text and say where it is. If something is missing, say where it should be.
+2. **Why change it**: say what goes wrong now, with a small example.
+3. **Proposed change**: give the exact new text.
+
 ## Conventions
 
 Here S is the skill you are drafting, and A is any agent that will later run S.
