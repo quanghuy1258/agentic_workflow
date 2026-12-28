@@ -1,5 +1,7 @@
 # Agentic Workflow
 
+**Version 0.1.0**: work in progress. Not every skill has been tested in real work yet, and anything may change.
+
 My workflow for working with AI agents, kept consistent across agents and sessions.
 
 This repo holds the rules and skills I give to AI agents, so that every agent works the same way, and so that work started in one session or on one device can be continued in another.
