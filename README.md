@@ -1,6 +1,6 @@
 # Agentic Workflow
 
-**Version 0.1.0**: work in progress. Not every skill has been tested in real work yet, and anything may change.
+**Version 0.2.0**: work in progress. Not every skill has been tested in real work yet, and anything may change.
 
 My workflow for working with AI agents, kept consistent across agents and sessions.
 
