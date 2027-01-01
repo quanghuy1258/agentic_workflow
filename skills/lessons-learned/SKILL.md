@@ -10,10 +10,16 @@ You review the work; the user decides which changes to make and makes them, sinc
 ## Steps
 
 1. **Scope.** Review the work since your latest report in `<folder>/lessons-learned/`; with no report yet, since the start of the `session-handoff` log. The goal is to change `AGENTS.md` and the skills, or to add new skills.
-2. **Gather data.** Read the log of the `session-handoff` skill (if available), your tool's transcripts of those sessions (if it keeps them), and the user's own notes on that work, if any (read-only). List every event: what was intended (a request, a rule, a plan) and what actually happened. Include what went well, every time the user corrected you, and every time they asked what you meant.
+2. **Gather data.** Read the log of the `session-handoff` skill (if available), your tool's transcripts of those sessions (if it keeps them), and the user's own notes on that work, if any (read-only). When several agents did the work, read their reports and transcripts of it too (read-only). List every event: what was intended (a request, a rule, a plan) and what actually happened. Include what went well, every time the user corrected you, and every time they asked what you meant.
 3. **Find causes.** For each difference, ask why until you reach a cause that a change could fix. Back each cause with a record (the log, a transcript, a file), not with your own account of why you did it. If there is no record, say that the cause is a guess. Do not propose fixes yet: the first fix that comes to mind is often wrong.
 4. **Group**, when there are many events. Put events with a shared cause into one **lesson**. Let the lessons come from the events, not from a list fixed in advance. An event that shares its cause with no other stands alone.
 5. **Propose.** For each lesson or single event, propose a fix (see Where a fix goes), or propose to skip it, with the reason (for example: the user only asked what you meant, and it was clear at once). Rank the items by importance and mark at most two as **do first**. Write the report, then give the user its path and a one-line summary.
+   Propose a fix only if it passes every question; otherwise propose to skip the item:
+   - Is a rule really missing? If one exists and was not followed, do not add another: reword it, move it, delete it, or let a program check it.
+   - Does it fit the other rules, without contradicting or repeating them?
+   - Does it save the user more than it costs them?
+   - Does it hold for other users and projects?
+   - Does it work? Test what can be tested.
 6. **Apply and record.** Once the user has decided, write each chosen fix in your own folder as a copy of the changed or new file, for the user to copy (for a skill, as `skills/skill-supplement/SKILL.md` says). Log which fixes the user chose, through the `session-handoff` skill if it is available.
 
 Done when the chosen fixes are written and logged.

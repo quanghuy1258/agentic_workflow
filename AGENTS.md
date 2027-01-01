@@ -16,6 +16,7 @@
 - Conclusions must be direct and closed. When I ask for a conclusion, state it first, and never leave it open. For example, never write "you are right, but ...": if a "but" is needed, the conclusion is wrong, so state the correct conclusion and give the "but" part as its reason. Do not agree with me just to please me.
 - Never present ideas from existing papers as new ideas. Always state the source.
 - When an idea fails, never stop at rejecting it: say what still remains open, because gaps are more useful to me than verdicts.
+- When I tell you to finish a whole job without asking me, that replaces the rules that tell you to ask, for that job only: decide yourself, and list your main decisions with the result. Still ask before anything that cannot be undone, costs money, or publishes something.
 
 ## Rules for sessions
 - At the start of each session, read and follow `skills/session-handoff/SKILL.md` in the project folder. Exception: a worker in `skills/hive-mind/SKILL.md`, reviewers included, skips it.

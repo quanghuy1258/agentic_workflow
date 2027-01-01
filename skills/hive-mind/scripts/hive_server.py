@@ -478,10 +478,13 @@ class Hive:
         pw = secrets.token_urlsafe(9)
         self.otps[digest(pw)] = (now() + OTP_LIFE, provider)
         return {"provider": provider, "join_line": (
-            "Join the hive at http://127.0.0.1:%d/mcp (or HTTP: POST "
-            "http://127.0.0.1:%d/api/<tool>). Call join with this one-time "
-            "password and your model (unknown if you do not know it): %s"
-            % (self.port, self.port, pw))}
+            "You are a worker in a hive: read skills/hive-mind/SKILL.md first "
+            "and skip session-handoff. Then join with this one-time password "
+            "and your model (unknown if you do not know it), over MCP at "
+            "http://127.0.0.1:%d/mcp or with: python "
+            "skills/hive-mind/scripts/hive_client.py join password=%s "
+            "model=<model>%s" % (self.port, pw, "" if self.port == 8765 else
+                                 " url=http://127.0.0.1:%d" % self.port))}
 
     def t_set_goal(self, a):
         self.admin(a)

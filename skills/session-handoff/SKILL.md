@@ -22,7 +22,7 @@ If `<folder>/STATUS.md` does not exist and the user wants continuity, create it 
 
 ## At the start of a session
 
-1. Read `<folder>/STATUS.md` in full, then the latest entries of the current month's log.
+1. Read `<folder>/STATUS.md` in full, then the latest entries of the newest log.
 2. Look for changes made outside your folder since the last update, because the user often adds materials from another device:
    ```bash
    find . -path ./<folder> -prune -o -path ./.git -prune -o -type f -newer <folder>/STATUS.md -print
@@ -36,7 +36,7 @@ If `<folder>/STATUS.md` does not exist and the user wants continuity, create it 
 
 Append to the log:
 - after each finished task: what was asked, what was done, which files changed;
-- when the user decides something or answers an open question, so a later session doesn't argue it again;
+- when the user decides something or answers an open question, and what it applies to (this draft, this piece of work, or the whole project), so a later session doesn't argue it again;
 - **before starting a long task**: what is about to happen and where the output will go. If the session dies halfway, the next one can resume.
 - when you find that an earlier entry was wrong. Add a correction line instead of editing the old entry.
 
